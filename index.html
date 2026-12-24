@@ -272,8 +272,11 @@ body.dragging iframe{pointer-events:none}
   #grid .gh .ghint,#grid .gh [data-desk]{display:none}
   #tiles{overflow-y:auto;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:auto!important;align-content:start}
   body.m2 #tiles{grid-template-columns:1fr 1fr!important}
-  .tile{aspect-ratio:16/10;grid-column:auto!important;grid-row:auto!important}
-  #tiles.hasfocus .tile.focus{aspect-ratio:auto;height:100%}
+  /* 手機：用明確高度排版，避免 size 容器讓列高變 0 而重疊 */
+  .tile{container-type:inline-size;aspect-ratio:auto;height:calc((100vw - 12px)*.625);grid-column:auto!important;grid-row:auto!important}
+  body.m2 .tile{height:calc((100vw - 18px)/2*.625)}
+  #tiles.hasfocus .tile.focus{aspect-ratio:auto;height:100%!important}
+  #tiles.hasfocus{grid-auto-rows:1fr!important}
   .tile .rs{display:none}
   #geo{left:10px;right:10px;width:auto;top:10px}
   .maplibregl-ctrl-top-right{top:62px}
@@ -282,6 +285,9 @@ body.dragging iframe{pointer-events:none}
   .tabs button{font-size:14px;padding:10px 8px 11px}
   .item{padding:12px 14px}
   .btn{padding:9px 12px}
+  #sideTabs{display:none}
+  #app.more #sideTabs{display:flex}
+  #app.more #sideTabs [data-tab=src],#app.more #sideTabs [data-tab=list],#app.more #sideTabs [data-tab=near]{display:none}
   #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);z-index:60;
     background:rgba(11,18,28,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
   #mnav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px;position:relative}
@@ -298,7 +304,7 @@ body.dragging iframe{pointer-events:none}
 </head>
 <body>
 <header>
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="10" fill="#0f1b2b" stroke="#22324a"/><path d="M9 15h15l7-4v15l-7-4H9z" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="3" fill="none" stroke="url(#lg)" stroke-width="1.6"/><path d="M14 22v7M10 29h8" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/><circle cx="31" cy="9" r="3.4" fill="#ef4444" stroke="#0f1b2b" stroke-width="1.5"/></svg><h1>Taiwan CCTV<small>台灣即時監視器影像</small></h1><span class="livetag"><i></i>LIVE</span><span class="ver">v2.1.0｜2026-12-24</span></div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="10" fill="#0f1b2b" stroke="#22324a"/><path d="M9 15h15l7-4v15l-7-4H9z" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="3" fill="none" stroke="url(#lg)" stroke-width="1.6"/><path d="M14 22v7M10 29h8" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/><circle cx="31" cy="9" r="3.4" fill="#ef4444" stroke="#0f1b2b" stroke-width="1.5"/></svg><h1>Taiwan CCTV<small>台灣即時監視器影像</small></h1><span class="livetag"><i></i>LIVE</span><span class="ver">v2.2.0｜2026-12-24</span></div>
   <div class="kpis">
     <div class="kpi"><b>5,800+</b><span>政府公開鏡頭</span></div>
     <div class="kpi"><b>4</b><span>公開來源</span></div>
@@ -423,6 +429,7 @@ body.dragging iframe{pointer-events:none}
   <button data-m="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>來源</button>
   <button data-m="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>清單</button>
   <button data-m="near"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>附近</button>
+  <button data-m="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>更多</button>
   <button data-m="grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>多畫面<span class="dot" id="mSel">0</span></button>
 </nav>
 <div id="toast"></div>
@@ -1224,18 +1231,21 @@ function sideTab(t){
   document.querySelectorAll("aside .pane").forEach(p=>p.hidden=p.dataset.pane!==t);
   try{localStorage.setItem("tpe-tab",t);}catch(e){}
 }
-document.querySelectorAll("#sideTabs button").forEach(b=>b.onclick=()=>sideTab(b.dataset.tab));
+document.querySelectorAll("#sideTabs button").forEach(b=>b.onclick=()=>{sideTab(b.dataset.tab); if(typeof syncNav==="function") syncNav();});
 function syncNav(){
   const app=document.getElementById("app"), side=app.classList.contains("side"), split=app.classList.contains("split");
   const cur=document.querySelector("#sideTabs button.on")?.dataset.tab;
-  const m=split?"grid":side?(["src","list","near"].includes(cur)?cur:"src"):"map";
+  const m=split?"grid":side?(["src","list","near"].includes(cur)?cur:(["route","dl"].includes(cur)?"more":"src")):"map";
+  app.classList.toggle("more",m==="more");
   document.querySelectorAll("#mnav button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
 }
 function mGo(m){
   const app=document.getElementById("app");
   if(m==="map"){ app.classList.remove("side"); if(app.classList.contains("split")) toggleSplit(false); }
   else if(m==="grid"){ app.classList.remove("side"); if(!app.classList.contains("split")) toggleSplit(true); }
-  else { if(app.classList.contains("split")) toggleSplit(false); sideTab(m); app.classList.add("side"); }
+  else { if(app.classList.contains("split")) toggleSplit(false);
+    if(m==="more"){ const cur=document.querySelector("#sideTabs button.on")?.dataset.tab; m=["route","dl"].includes(cur)?cur:"route"; }
+    sideTab(m); app.classList.add("side"); }
   syncNav(); setTimeout(()=>map.resize(),260);
 }
 document.querySelectorAll("#mnav button").forEach(b=>b.onclick=()=>mGo(b.dataset.m));
